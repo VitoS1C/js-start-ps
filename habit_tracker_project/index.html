@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit tracker</title>
+    <link href="styles/main.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="app">
+        <div class="panel">
+            <img class="logo" src="images/logo.svg" alt="Логотип Habit App" />
+            <nav class="menu">
+                <div class="menu__list">
+                    <button class="menu__item menu__item_active">
+                        <img src="images/Water.svg" alt="Вода">
+                    </button>
+                    <button class="menu__item">
+                        <img src="images/food.svg" alt="Еда">
+                    </button>
+                </div>
+                <button class="menu__add">
+                    <img src="images/Add.svg" alt="Добавить привычку" />
+                </button>
+            </nav>
+        </div>
+        <div class="content">
+            <header>
+                <h1>Отжимания</h1>
+                <div class="progress">
+                    <div class="progress__text">
+                        <div class="progress__name">Прогресс</div>
+                        <div class="progress__percent">80%</div>
+                    </div>
+                    <div class="progress__bar">
+                        <div class="progress__cover-bar"></div>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="habit">
+                    <div class="habit__day">День 1</div>
+                    <div class="habit__comment">Первый день всегда даётся тяжело</div>
+                    <button class="habit__delete">
+                        <img src="images/delete.svg" alt="Удалить">
+                    </button>
+                </div>
+                <div class="habit">
+                    <div class="habit__day">День 2</div>
+                    <form class="habit__form">
+                        <input class="input_icon" placeholder="Комментарий" />
+                        <img class="input__icon" src="images/comment.svg" alt="Комментарий" />
+                        <button class="button-done">Готово</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+<script src="scripts/app.js"></script>
+
+</html>
