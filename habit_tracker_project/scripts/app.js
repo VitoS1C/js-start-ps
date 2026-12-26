@@ -5,6 +5,10 @@ const MENU_LIST_CLASS = 'menu__list';
 const MENU_ITEM_CLASS = 'menu__item';
 const MENU_ITEM_ACTIVE_CLASS = 'menu__item_active';
 const MENU_HABIT_ID_ATTRIBUTE = 'menu-habit-id';
+const HABIT_BODY_CLASS = 'habit-body';
+const HABIT_CLASS = 'habit';
+const HABIT_DAY_CLASS = 'habit__day';
+const COMMENT = 'Комментарий';
 
 let habits = [];
 
@@ -15,6 +19,10 @@ const page = {
         h1: document.querySelector('.h1'),
         progressPercent: document.querySelector('.progress__percent'),
         progressCoverBar: document.querySelector('.progress__cover-bar')
+    },
+    content: {
+        daysContainer: document.querySelector('.days'),
+        nextDay: document.querySelector('.habit__day')
     }
 };
 
@@ -36,7 +44,7 @@ function getMenuButtonImage(habit) {
     return menuImage;
 }
 
-function createNewMenuItem(activeHabitId, habit) {
+function createMenuItem(activeHabitId, habit) {
     const buttonImage = getMenuButtonImage(habit);
     const element = document.createElement('button');
     element.setAttribute(MENU_HABIT_ID_ATTRIBUTE, habit.id);
@@ -56,7 +64,7 @@ function rerenderMenu(activeHabit) {
     for (const habit of habits) {
         const existed = document.querySelector(`[${MENU_HABIT_ID_ATTRIBUTE}="${habit.id}"]`);
         if (!existed) {
-            createNewMenuItem(activeHabit.id, habit);
+            createMenuItem(activeHabit.id, habit);
             continue;
         }
 
@@ -69,7 +77,6 @@ function rerenderMenu(activeHabit) {
 }
 
 function rerenderHead(activeHabit) {
-    if (!activeHabit) return;
     const progress = activeHabit.days.length / activeHabit.target > 1
         ? 100 : activeHabit.days.length / activeHabit.target * 100;
     page.header.h1.innerText = activeHabit.name;
@@ -77,10 +84,64 @@ function rerenderHead(activeHabit) {
     page.header.progressCoverBar.setAttribute('style', `width: ${progress.toFixed(0)}%`)
 }
 
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.classList.add(className);
+    if (text !== undefined) element.innerText = text;
+    return element;
+}
+
+function renderDays(days, content) {
+    const fragment = document.createDocumentFragment();
+    days.forEach((day, index) => {
+        const habit = createElement('div', HABIT_CLASS);
+        const habitDay = createElement('div', HABIT_DAY_CLASS, `День ${index + 1}`);
+        const habitComment = createElement('div', 'habit__comment', day.comment);
+        const button = createElement('button', 'habit__delete');
+        const img = createElement('img');
+        img.src = 'images/delete.svg';
+        img.alt = `Удалить день ${index + 1}`;
+
+        button.append(img);
+        habit.append(habitDay, habitComment, button);
+        fragment.appendChild(habit);
+    });
+
+    content.appendChild(fragment);
+}
+
+function renderAddDayElement(daysLength, content) {
+    const habit = createElement('div', HABIT_CLASS);
+    const habitDay = createElement('div', HABIT_DAY_CLASS, `День ${daysLength + 1}`);
+    const habitForm = createElement('form', 'habit__form');
+
+    const input = createElement('input', 'input_icon');
+    input.placeholder = COMMENT;
+
+    const img = createElement('img', 'input__icon');
+    img.src = 'images/comment.svg';
+    img.alt = COMMENT;
+
+    const button = createElement('button', 'button-done', 'Готово');
+    habitForm.append(input, img, button);
+    habit.append(habitDay, habitForm);
+    content.appendChild(habit);
+}
+
+function rerenderContent(activeHabit) {
+    const fragment = document.createDocumentFragment();
+
+    renderDays(activeHabit.days, fragment);
+    renderAddDayElement(activeHabit.days.length, fragment);
+    page.content.daysContainer.replaceChildren(fragment);
+}
+
 function rerender(activeHabitId) {
     const activeHabit = habits.find(habit => habit.id === activeHabitId);
+    if (!activeHabit) return;
     rerenderMenu(activeHabit);
     rerenderHead(activeHabit);
+    rerenderContent(activeHabit);
 }
 
 (() => {
