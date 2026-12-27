@@ -21,8 +21,7 @@ const page = {
         progressCoverBar: document.querySelector('.progress__cover-bar')
     },
     content: {
-        daysContainer: document.querySelector('.days'),
-        nextDay: document.getElementById('next_day_input')
+        daysContainer: document.querySelector('.days')
     }
 };
 
@@ -33,8 +32,8 @@ function loadData() {
     if (Array.isArray(parsedData)) habits = parsedData;
 }
 
-function saveData(data) {
-    localStorage.setItem(HABIT_KEY, JSON.stringify(data));
+function saveData() {
+    localStorage.setItem(HABIT_KEY, JSON.stringify(habits));
 }
 
 function getMenuButtonImage(habit) {
@@ -91,13 +90,15 @@ function createElement(tag, className, text) {
     return element;
 }
 
-function renderDays(days, content) {
+function renderDays(activeHabit, content) {
     const fragment = document.createDocumentFragment();
-    days.forEach((day, index) => {
+    activeHabit.days.forEach((day, index) => {
         const habit = createElement('div', HABIT_CLASS);
         const habitDay = createElement('div', HABIT_DAY_CLASS, `День ${index + 1}`);
         const habitComment = createElement('div', 'habit__comment', day.comment);
         const button = createElement('button', 'habit__delete');
+        button.addEventListener('click', () => deleteDay(activeHabit, index))
+
         const img = createElement('img');
         img.src = 'images/delete.svg';
         img.alt = `Удалить день ${index + 1}`;
@@ -133,7 +134,7 @@ function renderAddDayElement(activeHabit, content) {
 function rerenderContent(activeHabit) {
     const fragment = document.createDocumentFragment();
 
-    renderDays(activeHabit.days, fragment);
+    renderDays(activeHabit, fragment);
     renderAddDayElement(activeHabit, fragment);
     page.content.daysContainer.replaceChildren(fragment);
 }
@@ -152,8 +153,15 @@ function addDay(activeHabit) {
     }
 
     activeHabit.days.push(comment);
-    saveData(habits);
+    saveData();
     rerender(activeHabit.id);
+}
+
+function deleteDay(activeHabit, index) {
+    activeHabit.days.splice(index, 1);
+    saveData();
+    rerenderHead(activeHabit);
+    rerenderContent(activeHabit);
 }
 
 function rerender(activeHabitId) {
