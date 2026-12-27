@@ -22,7 +22,7 @@ const page = {
     },
     content: {
         daysContainer: document.querySelector('.days'),
-        nextDay: document.querySelector('.habit__day')
+        nextDay: document.getElementById('next_day_input')
     }
 };
 
@@ -110,12 +110,13 @@ function renderDays(days, content) {
     content.appendChild(fragment);
 }
 
-function renderAddDayElement(daysLength, content) {
+function renderAddDayElement(activeHabit, content) {
     const habit = createElement('div', HABIT_CLASS);
-    const habitDay = createElement('div', HABIT_DAY_CLASS, `День ${daysLength + 1}`);
-    const habitForm = createElement('form', 'habit__form');
+    const habitDay = createElement('div', HABIT_DAY_CLASS, `День ${activeHabit.days.length + 1}`);
+    const habitForm = createElement('div', 'habit__form');
 
     const input = createElement('input', 'input_icon');
+    input.id = 'next_day_input';
     input.placeholder = COMMENT;
 
     const img = createElement('img', 'input__icon');
@@ -123,6 +124,7 @@ function renderAddDayElement(daysLength, content) {
     img.alt = COMMENT;
 
     const button = createElement('button', 'button-done', 'Готово');
+    button.addEventListener('click', () => addDay(activeHabit))
     habitForm.append(input, img, button);
     habit.append(habitDay, habitForm);
     content.appendChild(habit);
@@ -132,8 +134,26 @@ function rerenderContent(activeHabit) {
     const fragment = document.createDocumentFragment();
 
     renderDays(activeHabit.days, fragment);
-    renderAddDayElement(activeHabit.days.length, fragment);
+    renderAddDayElement(activeHabit, fragment);
     page.content.daysContainer.replaceChildren(fragment);
+}
+
+function addDay(activeHabit) {
+    const input = document.getElementById('next_day_input');
+    const inputValue = input.value;
+
+    if (!inputValue) {
+        input.classList.add('input_error');
+        return;
+    }
+
+    const comment = {
+        comment: input.value
+    }
+
+    activeHabit.days.push(comment);
+    saveData(habits);
+    rerender(activeHabit.id);
 }
 
 function rerender(activeHabitId) {

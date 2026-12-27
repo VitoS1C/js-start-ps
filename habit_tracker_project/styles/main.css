@@ -36,6 +36,10 @@ input {
     line-height: 16px;
 }
 
+.input_error {
+    border-color: red;
+}
+
 input::placeholder {
     color: #8899A8;
 }
