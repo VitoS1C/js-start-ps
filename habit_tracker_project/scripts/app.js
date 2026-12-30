@@ -196,9 +196,34 @@ function setIcon(context, iconText) {
     context.classList.add(ICON_ACTIVE_CLASS);
 }
 
+function resetForm(title, goal) {
+    title.value = '';
+    goal.value = '';
+}
+
+function addHabit() {
+    const title = document.getElementById('popup_title_input');
+    const goal = document.getElementById('popup_goal_input');
+    const habitId = habits.reduce((acc, habit) => acc > habit.id ? acc : habit.id, 0) + 1;
+    const habit = {
+        days: [],
+        icon: page.popup.form.iconText.value,
+        id: habitId,
+        name: title.value,
+        target: goal.value
+    };
+
+    habits.push(habit);
+    saveData();
+    displayOrHidePopupWindow();
+    resetForm(title, goal);
+    rerender(habitId);
+}
+
 (() => {
     loadData();
     page.menuAdd.addEventListener('click', () => displayOrHidePopupWindow());
     page.popup.closeButton.addEventListener('click', () => displayOrHidePopupWindow());
+    document.getElementById('popup_apply_button').addEventListener('click', () => addHabit())
     if (habits.length) rerender(habits[0].id);
 })();
