@@ -44,20 +44,21 @@
                 <h2>Новая привычка</h2>
                 <div class="icon-label">Иконка</div>
                 <div class="icon-select">
-                    <button class="icon icon_active">
+                    <button class="icon icon_active" onclick="setIcon(this, 'sport')">
                         <img src="images/sport.svg" alt="Спорт">
                     </button>
-                    <button class="icon">
-                        <img src="images/Water.svg" alt="Спорт">
+                    <button class="icon" onclick="setIcon(this, 'Water')">
+                        <img src="images/Water.svg" alt="Вода">
                     </button>
-                    <button class="icon">
-                        <img src="images/food.svg" alt="Спорт">
+                    <button class="icon" onclick="setIcon(this, 'food')">
+                        <img src="images/food.svg" alt="Еда">
                     </button>
                     <button class="popup__close">
                         <img src="images/cross.svg" alt="Закрыть" />
                     </button>
                 </div>
                 <div class="popup__form">
+                    <input id="popup_icon_text" hidden type="text" value="sport" />
                     <input id="popup_title_input" type="text" placeholder="Название" />
                     <input id="popup_goal_input" type="number" placeholder="Цель" />
                     <button id="popup_apply_button" class="button-done">Добавить</button>

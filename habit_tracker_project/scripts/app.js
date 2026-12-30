@@ -9,7 +9,9 @@ const HABIT_BODY_CLASS = 'habit-body';
 const HABIT_CLASS = 'habit';
 const HABIT_DAY_CLASS = 'habit__day';
 const COMMENT = 'Комментарий';
-const COVER_HIDDEN_CLASS = 'cover_hidden'
+const COVER_HIDDEN_CLASS = 'cover_hidden';
+const ICON_CLASS = 'icon';
+const ICON_ACTIVE_CLASS = 'icon_active';
 
 let habits = [];
 
@@ -27,7 +29,10 @@ const page = {
     },
     popup: {
         cover: document.querySelector('.cover'),
-        closeButton: document.querySelector('.popup__close')
+        closeButton: document.querySelector('.popup__close'),
+        form: {
+            iconText: document.getElementById('popup_icon_text')
+        }
     }
 };
 
@@ -182,6 +187,13 @@ function displayOrHidePopupWindow() {
     const hiddenCoverExists = page.popup.cover.classList.contains(COVER_HIDDEN_CLASS);
     if (hiddenCoverExists) page.popup.cover.classList.remove(COVER_HIDDEN_CLASS);
     else page.popup.cover.classList.add(COVER_HIDDEN_CLASS);
+}
+
+function setIcon(context, iconText) {
+    const activeIcon = document.querySelector(`.${ICON_CLASS}.${ICON_ACTIVE_CLASS}`)
+    page.popup.form.iconText.value = iconText;
+    activeIcon.classList.remove(ICON_ACTIVE_CLASS);
+    context.classList.add(ICON_ACTIVE_CLASS);
 }
 
 (() => {
