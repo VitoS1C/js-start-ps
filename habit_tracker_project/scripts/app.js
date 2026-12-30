@@ -9,12 +9,14 @@ const HABIT_BODY_CLASS = 'habit-body';
 const HABIT_CLASS = 'habit';
 const HABIT_DAY_CLASS = 'habit__day';
 const COMMENT = 'Комментарий';
+const COVER_HIDDEN_CLASS = 'cover_hidden'
 
 let habits = [];
 
 /* page */
 const page = {
     menu: document.querySelector(`.${MENU_LIST_CLASS}`),
+    menuAdd: document.querySelector('.menu__add'),
     header: {
         h1: document.querySelector('.h1'),
         progressPercent: document.querySelector('.progress__percent'),
@@ -22,6 +24,10 @@ const page = {
     },
     content: {
         daysContainer: document.querySelector('.days')
+    },
+    popup: {
+        cover: document.querySelector('.cover'),
+        closeButton: document.querySelector('.popup__close')
     }
 };
 
@@ -38,8 +44,8 @@ function saveData() {
 
 function getMenuButtonImage(habit) {
     const menuImage = document.createElement('img');
-    menuImage.setAttribute('src', `./images/${habit.icon}.svg`);
-    menuImage.setAttribute('alt', habit.name);
+    menuImage.src = `./images/${habit.icon}.svg`;
+    menuImage.alt = habit.name;
     return menuImage;
 }
 
@@ -172,7 +178,15 @@ function rerender(activeHabitId) {
     rerenderContent(activeHabit);
 }
 
+function displayOrHidePopupWindow() {
+    const hiddenCoverExists = page.popup.cover.classList.contains(COVER_HIDDEN_CLASS);
+    if (hiddenCoverExists) page.popup.cover.classList.remove(COVER_HIDDEN_CLASS);
+    else page.popup.cover.classList.add(COVER_HIDDEN_CLASS);
+}
+
 (() => {
     loadData();
+    page.menuAdd.addEventListener('click', () => displayOrHidePopupWindow());
+    page.popup.closeButton.addEventListener('click', () => displayOrHidePopupWindow());
     if (habits.length) rerender(habits[0].id);
 })();
